@@ -38,7 +38,7 @@ export function PrimaryAction({ text, onClick, loading = false, disabled = false
 
   if (native) return <div className="h-20" aria-hidden />;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 bg-bg p-3">
+    <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 bg-bg p-3">
       <button
         type="button"
         onClick={onClick}

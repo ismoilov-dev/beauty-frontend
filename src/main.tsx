@@ -11,10 +11,10 @@ const root = createRoot(document.getElementById("root") as HTMLElement);
 const tg = window.Telegram?.WebApp;
 applyBrandTheme();
 
-if (!tg || !tg.initData) {
+if ((!tg || !tg.initData) && !import.meta.env.DEV) {
   root.render(<OpenInTelegramPage />);
 } else {
-  try { tg.ready(); tg.expand(); } catch { /* ignore */ }
+  try { tg?.ready(); tg?.expand(); } catch { /* ignore */ }
 
   // Telegram parametrlarini hash'dan tozalash (HashRouter'dan OLDIN)
   const raw = window.location.hash.slice(1);

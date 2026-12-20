@@ -19,7 +19,7 @@ export function BottomNav() {
     ...(isAdmin ? [{ to: "/admin", label: texts.nav.admin, icon: Settings, badge: 0 }] : []),
   ];
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-hint/15 bg-bg pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-1/2 z-20 flex w-full max-w-[480px] -translate-x-1/2 border-t border-hint/15 bg-bg pb-[env(safe-area-inset-bottom)]">
       {items.map(({ to, label, icon: Icon, badge }) => (
         <NavLink
           key={to} to={to} end

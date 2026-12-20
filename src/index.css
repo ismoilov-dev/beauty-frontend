@@ -25,6 +25,7 @@
 }
 
 html, body, #root { min-height: 100%; }
+#root { max-width: 480px; margin: 0 auto; position: relative; }
 body {
   margin: 0;
   background: rgb(var(--c-bg-2));

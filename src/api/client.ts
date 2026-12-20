@@ -33,6 +33,11 @@ async function parseError(res: Response): Promise<ApiError> {
 }
 
 async function rawFetch(path: string, opts: Opts): Promise<Response> {
+  // Faqat `npm run dev` da va Telegram'siz: soxta API (production'da bu blok olib tashlanadi)
+  if (import.meta.env.DEV && !getTg()?.initData) {
+    const { mockResponse } = await import("../dev/mock");
+    return mockResponse(path, opts);
+  }
   const headers: Record<string, string> = {};
   if (opts.auth !== false) {
     const t = useSession.getState().token;
