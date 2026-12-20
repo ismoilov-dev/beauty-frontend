@@ -1,0 +1,37 @@
+import { NavLink, useLocation } from "react-router-dom";
+import { LayoutGrid, ShoppingCart, ClipboardList, Settings } from "lucide-react";
+import { texts } from "../texts";
+import { useCart } from "../store/cart";
+import { useSession } from "../store/session";
+
+const SHOW_ON = ["/", "/cart", "/orders", "/admin"];
+
+export function BottomNav() {
+  const { pathname } = useLocation();
+  const count = useCart((s) => s.lines.reduce((a, l) => a + l.quantity, 0));
+  const isAdmin = useSession((s) => s.user?.role === "admin");
+  if (!SHOW_ON.includes(pathname)) return null;
+
+  const items = [
+    { to: "/", label: texts.nav.catalog, icon: LayoutGrid, badge: 0 },
+    { to: "/cart", label: texts.nav.cart, icon: ShoppingCart, badge: count },
+    { to: "/orders", label: texts.nav.orders, icon: ClipboardList, badge: 0 },
+    ...(isAdmin ? [{ to: "/admin", label: texts.nav.admin, icon: Settings, badge: 0 }] : []),
+  ];
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-bg-2 bg-bg">
+      {items.map(({ to, label, icon: Icon, badge }) => (
+        <NavLink
+          key={to} to={to} end
+          className={({ isActive }) => `relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-small ${isActive ? "text-accent" : "text-hint"}`}
+        >
+          <Icon size={22} />
+          <span>{label}</span>
+          {badge > 0 && (
+            <span className="absolute right-[28%] top-1 min-w-[18px] rounded-full bg-accent px-1 text-center text-[11px] leading-[18px] text-accent-text">{badge}</span>
+          )}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}

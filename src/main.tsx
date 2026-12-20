@@ -1,0 +1,34 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { HashRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import "./index.css";
+import App from "./App";
+import OpenInTelegramPage from "./pages/system/OpenInTelegramPage";
+
+const root = createRoot(document.getElementById("root") as HTMLElement);
+const tg = window.Telegram?.WebApp;
+
+if (!tg || !tg.initData) {
+  root.render(<OpenInTelegramPage />);
+} else {
+  try { tg.ready(); tg.expand(); } catch { /* ignore */ }
+
+  // Telegram parametrlarini hash'dan tozalash (HashRouter'dan OLDIN)
+  const raw = window.location.hash.slice(1);
+  const path = raw.startsWith("/") ? raw.split(/[?&]/)[0] : "/";
+  window.history.replaceState(null, "", `${window.location.pathname}#${path}`);
+
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false, staleTime: 15_000 } },
+  });
+  root.render(
+    <StrictMode>
+      <QueryClientProvider client={client}>
+        <HashRouter>
+          <App />
+        </HashRouter>
+      </QueryClientProvider>
+    </StrictMode>,
+  );
+}
