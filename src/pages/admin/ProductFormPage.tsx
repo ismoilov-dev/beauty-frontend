@@ -42,7 +42,6 @@ export default function ProductFormPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [images, setImages] = useState<Img[]>([]);
   const [restored, setRestored] = useState(false);
-  const [imgError, setImgError] = useState(false);
   const loaded = useRef(false);
 
   const { register, control, handleSubmit, reset, watch, setError, formState: { errors, dirtyFields } } = useForm<Vals>({ defaultValues: EMPTY });
@@ -98,7 +97,6 @@ export default function ProductFormPage() {
     const picked = Array.from(files).slice(0, room);
     const fresh: Img[] = picked.map((f, n) => ({ key: `${Date.now()}-${n}`, status: "uploading", preview: URL.createObjectURL(f), file: f }));
     setImages((l) => [...l, ...fresh]);
-    setImgError(false);
     for (const img of fresh) await upload(img); // ketma-ket
   };
 
@@ -141,7 +139,6 @@ export default function ProductFormPage() {
   });
 
   const submit = handleSubmit((v) => {
-    if (!images.some((i) => i.status === "done")) { setImgError(true); haptic.error(); return; }
     save.mutate(v);
   });
 
@@ -201,7 +198,6 @@ export default function ProductFormPage() {
           )}
         </div>
         <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { const f = e.target.files; void onFiles(f).then(() => { e.target.value = ""; }); }} />
-        {imgError && <div className="mt-1 text-small text-danger">{texts.admin.needPhoto}</div>}
       </section>
 
       <Field label={texts.admin.productName} error={errors.name?.message}>
