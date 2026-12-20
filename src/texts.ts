@@ -74,6 +74,11 @@ export const texts = {
     categoryName: "Nomi", active: "Faol", productsCount: "ta mahsulot", categoryPlaceholder: "Yangi kategoriya",
     statusPrefix: "Holat",
   },
+  superadmin: {
+    title: "Super Admin", email: "Email", password: "Parol", login: "Kirish", logout: "Chiqish",
+    wrong: "Email yoki parol noto'g'ri", users: "Foydalanuvchilar", search: "Ism, @username yoki telefon...",
+    empty: "Foydalanuvchi topilmadi", ordersCount: "ta buyurtma", noUsername: "username yo'q", noPhone: "telefon yo'q",
+  },
   errors: {
     network: "Internet bilan bog'lanib bo'lmadi", validation: "Ma'lumotlar noto'g'ri kiritildi",
     openInTelegram: "Bu ilova Telegram ichida ishlaydi. Botni oching va «Do'kon» tugmasini bosing.",

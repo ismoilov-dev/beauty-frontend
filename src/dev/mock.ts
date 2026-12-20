@@ -131,6 +131,20 @@ export async function mockResponse(path: string, opts: { method?: string; body?:
     return json(o);
   }
 
+  if (p === "/api/superadmin/login") {
+    // Faqat dev uchun soxta tekshiruv. Haqiqiy tekshiruv backend'da.
+    if (body.email === "dev@example.com" && body.password === "dev") return json({ access_token: "dev-superadmin" });
+    return err(401, "invalid_credentials", "Email yoki parol noto'g'ri");
+  }
+  if (p === "/api/superadmin/users") {
+    const names = ["Aziza Karimova", "Jasur Toshev", "Malika Yusupova", "Bobur Aliyev", "Dilnoza Rahimova", "Sardor Umarov", "Nodira Saidova"];
+    const all = Array.from({ length: 27 }, (_, i) => ({
+      id: i + 1, telegram_id: 1000 + i, first_name: names[i % names.length].split(" ")[0], last_name: names[i % names.length].split(" ")[1],
+      username: i % 3 === 0 ? null : `user${i + 1}`, phone: i % 4 === 0 ? null : `+99890123${String(4000 + i)}`,
+      role: i === 0 ? "admin" : "user", created_at: new Date(Date.now() - i * 86400000).toISOString(), orders_count: i % 5,
+    })).filter((u) => !q.get("q") || `${u.first_name} ${u.last_name} ${u.username ?? ""} ${u.phone ?? ""}`.toLowerCase().includes((q.get("q") as string).toLowerCase()));
+    return json(page(all, q));
+  }
   if (!asAdmin && p.startsWith("/api/admin")) return err(403, "forbidden", "Ruxsat yo'q");
   if (p === "/api/admin/uploads") {
     const f = opts.form?.get("file");

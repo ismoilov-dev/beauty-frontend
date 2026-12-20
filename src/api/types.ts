@@ -61,3 +61,6 @@ export interface StatusChangeIn { status: OrderStatus; note?: string | null }
 export interface StatsOut { today_orders: number; today_total: number; month_orders: number; month_total: number; needs_action: number }
 
 export interface ApiErrorBody { code: string; message: string; fields: Record<string, string> | null }
+
+export interface SuperLoginOut { access_token: string }
+export interface SuperUserOut extends UserOut { created_at: string; orders_count: number }

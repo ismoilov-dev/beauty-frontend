@@ -14,7 +14,7 @@ export class ApiError extends Error {
 
 const BASE = import.meta.env.VITE_API_URL as string;
 
-interface Opts { method?: string; body?: unknown; form?: FormData; auth?: boolean }
+interface Opts { method?: string; body?: unknown; form?: FormData; auth?: boolean; bearer?: string }
 
 async function parseError(res: Response): Promise<ApiError> {
   let data: unknown;
@@ -40,7 +40,7 @@ async function rawFetch(path: string, opts: Opts): Promise<Response> {
   }
   const headers: Record<string, string> = {};
   if (opts.auth !== false) {
-    const t = useSession.getState().token;
+    const t = opts.bearer ?? useSession.getState().token;
     if (t) headers.Authorization = `Bearer ${t}`;
   }
   let body: BodyInit | undefined;
@@ -65,7 +65,7 @@ export async function relogin(): Promise<boolean> {
 
 async function request(path: string, opts: Opts): Promise<Response> {
   let res = await rawFetch(path, opts);
-  if (res.status === 401 && opts.auth !== false) {
+  if (res.status === 401 && opts.auth !== false && !opts.bearer) {
     if (await relogin()) res = await rawFetch(path, opts);
     if (res.status === 401) { useSession.getState().setLoggedOut(); throw await parseError(res); }
   }
