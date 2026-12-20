@@ -46,7 +46,7 @@ export default function AdminProductsPage() {
         : query.isError ? <ErrorState onRetry={() => void query.refetch()} />
         : items.length === 0 ? <EmptyState text={texts.empty.noProducts} />
         : (
-          <div className="divide-y divide-bg-2">
+          <div className="divide-y divide-hint/10 rounded-2xl bg-bg px-3 shadow-sm">
             {items.map((p) => (
               <Link key={p.id} to={`/admin/products/${p.id}`} className={`flex min-h-[64px] items-center gap-3 py-2 ${p.is_visible ? "" : "opacity-50"}`}>
                 <ImageBox src={p.main_image?.url} className="w-14 shrink-0" />

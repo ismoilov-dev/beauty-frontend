@@ -70,8 +70,8 @@ export default function AdminSettingsPage() {
   const submit = handleSubmit((v) => save.mutate(v));
 
   return (
-    <div className="space-y-6 p-3">
-      <form onSubmit={(e) => void submit(e)} className="space-y-4">
+    <div className="space-y-4 p-3">
+      <form onSubmit={(e) => void submit(e)} className="space-y-4 rounded-2xl bg-bg p-4 shadow-sm">
         <h2 className="font-bold">{texts.admin.paymentDelivery}</h2>
         {noCard && <div className="rounded-xl bg-bg-2 px-3 py-2 text-small text-danger">{texts.admin.cardMissing}</div>}
         <Controller control={control} name="card_number" rules={{ validate: (v) => !v || v.replace(/\s/g, "").length === 16 || texts.admin.errCard }}
@@ -97,10 +97,10 @@ export default function AdminSettingsPage() {
         )} />
       </form>
 
-      <section className="space-y-2">
+      <section className="space-y-2 rounded-2xl bg-bg p-4 shadow-sm">
         <h2 className="font-bold">{texts.admin.categories}</h2>
         {cats.isPending ? <Skeleton className="h-12" /> : cats.isError ? <ErrorState onRetry={() => void cats.refetch()} /> : (
-          <div className="divide-y divide-bg-2">
+          <div className="divide-y divide-hint/10">
             {cats.data.map((c) => (
               <button key={c.id} type="button" className="flex min-h-[52px] w-full items-center justify-between gap-2 text-left"
                 onClick={() => { setEdit(c); setEditName(c.name); setEditActive(c.is_active); }}>

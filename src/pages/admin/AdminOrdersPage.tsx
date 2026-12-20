@@ -27,16 +27,16 @@ export default function AdminOrdersPage() {
       <div className="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3">
         {STATUS_GROUPS.map((g) => (
           <button key={g.key} type="button" onClick={() => setGroup(g.key)}
-            className={`min-h-[44px] shrink-0 rounded-full px-4 ${group === g.key ? "bg-accent text-accent-text" : "bg-bg-2"}`}>{g.label}</button>
+            className={`min-h-[40px] shrink-0 rounded-full px-4 text-small font-medium ${group === g.key ? "bg-accent text-accent-text" : "bg-bg shadow-sm"}`}>{g.label}</button>
         ))}
       </div>
       {query.isPending ? [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-16" />)
         : query.isError ? <ErrorState onRetry={() => void query.refetch()} />
         : items.length === 0 ? <EmptyState text={texts.empty.noOrders} />
         : (
-          <div className="divide-y divide-bg-2">
+          <div className="space-y-3">
             {items.map((o) => (
-              <Link key={o.id} to={`/admin/orders/${o.id}`} className="block min-h-[44px] space-y-1 py-3">
+              <Link key={o.id} to={`/admin/orders/${o.id}`} className="block min-h-[44px] space-y-2 rounded-2xl bg-bg p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span className="min-w-0 truncate font-bold">#{o.id} · {o.customer_name}</span>
                   <StatusBadge status={o.status} label={o.status_label} />

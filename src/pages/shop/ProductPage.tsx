@@ -63,18 +63,18 @@ export default function ProductPage() {
           {images.map((_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${i === idx ? "bg-accent" : "bg-hint opacity-40"}`} />)}
         </div>
       )}
-      <div className="space-y-3 p-3">
+      <div className="relative -mt-5 space-y-4 rounded-t-3xl bg-bg p-4 pb-6">
         <div>
           {p.brand && <div className="text-small text-hint">{p.brand}</div>}
           <h1 className="text-title font-bold">{p.name}</h1>
           {p.volume && <div className="text-hint">{p.volume}</div>}
         </div>
         <Price price={p.price} oldPrice={p.old_price} big />
-        <div className="text-small text-hint">{avail}</div>
+        <div className={`inline-block rounded-full px-3 py-1 text-small ${out ? "bg-danger/10 text-danger" : "bg-bg-2 text-hint"}`}>{avail}</div>
         {!out && <QuantityStepper value={qty} onChange={onQty} />}
         {p.description && <p className="whitespace-pre-line">{p.description}</p>}
         {shop.data && (
-          <div className="rounded-xl bg-bg-2 px-3 py-2 text-small text-hint">{texts.product.delivery} {shop.data.delivery_days_text}</div>
+          <div className="rounded-xl bg-bg-2 px-3 py-2.5 text-small text-hint">{texts.product.delivery} {shop.data.delivery_days_text}</div>
         )}
       </div>
       <PrimaryAction

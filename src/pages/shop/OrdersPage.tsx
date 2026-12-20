@@ -16,9 +16,9 @@ export default function OrdersPage() {
   const items = q.data.pages.flatMap((p) => p.items);
   if (items.length === 0) return <EmptyState text={texts.orders.empty} linkText={texts.cart.toCatalog} to="/" />;
   return (
-    <div className="divide-y divide-bg-2">
+    <div className="space-y-3 p-3">
       {items.map((o) => (
-        <Link key={o.id} to={`/orders/${o.id}`} className="block min-h-[44px] space-y-1 px-3 py-3">
+        <Link key={o.id} to={`/orders/${o.id}`} className="block min-h-[44px] space-y-2 rounded-2xl bg-bg p-4 shadow-sm active:opacity-80">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold">{texts.orders.order} #{o.id}</span>
             <StatusBadge status={o.status} label={o.status_label} />

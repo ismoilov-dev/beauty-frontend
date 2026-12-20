@@ -67,13 +67,13 @@ export default function AdminOrderPage() {
   const canCancel = o.allowed_next.includes("cancelled");
 
   return (
-    <div className="space-y-5 p-3">
+    <div className="space-y-4 p-3">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-title font-bold">{texts.orders.order} #{o.id}</h1>
         <StatusBadge status={o.status} label={o.status_label} large />
       </div>
 
-      <section className="space-y-1">
+      <section className="space-y-1 rounded-2xl bg-bg p-4 shadow-sm">
         <h2 className="font-bold">{texts.admin.customer}</h2>
         <div>{o.customer_name}</div>
         <a href={`tel:${o.phone}`} className="block min-h-[44px] leading-[44px] text-link">{o.phone}</a>
@@ -87,7 +87,7 @@ export default function AdminOrderPage() {
       <OrderItemsBlock o={o} />
 
       {o.has_receipt && (
-        <section className="space-y-2">
+        <section className="space-y-2 rounded-2xl bg-bg p-4 shadow-sm">
           <h2 className="font-bold">{texts.admin.receipt}</h2>
           {receipt ? <button type="button" onClick={() => setFull(true)} className="block"><img src={receipt} alt="" className="max-h-64 rounded-xl" /></button> : <Skeleton className="h-40" />}
         </section>
@@ -108,7 +108,7 @@ export default function AdminOrderPage() {
         </section>
       )}
 
-      <section className="space-y-2">
+      <section className="space-y-2 rounded-2xl bg-bg p-4 shadow-sm">
         <h2 className="font-bold">{texts.admin.note}</h2>
         <textarea className={inputCls} rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
         <button type="button" onClick={() => saveNote.mutate()} disabled={saveNote.isPending} className="h-11 rounded-xl border border-hint px-4">{texts.common.save}</button>

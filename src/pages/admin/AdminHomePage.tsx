@@ -20,16 +20,16 @@ export default function AdminHomePage() {
       {isPending ? <Skeleton className="h-24" /> : isError ? <ErrorState onRetry={() => void refetch()} /> : (
         <>
           <div className="grid grid-cols-3 gap-2 text-small">
-            <div className="rounded-xl bg-bg-2 p-2"><div className="text-hint">{texts.admin.today}</div><div>{s.today_orders} {texts.admin.pieces}</div><div>{formatMoney(s.today_total)}</div></div>
-            <div className="rounded-xl bg-bg-2 p-2"><div className="text-hint">{texts.admin.month}</div><div>{s.month_orders} {texts.admin.pieces}</div><div>{formatMoney(s.month_total)}</div></div>
-            <div className="rounded-xl bg-bg-2 p-2"><div className="text-hint">{texts.admin.waiting}</div><div className="text-title font-bold">{s.needs_action}</div></div>
+            <div className="rounded-2xl bg-bg p-3 shadow-sm"><div className="text-hint">{texts.admin.today}</div><div>{s.today_orders} {texts.admin.pieces}</div><div>{formatMoney(s.today_total)}</div></div>
+            <div className="rounded-2xl bg-bg p-3 shadow-sm"><div className="text-hint">{texts.admin.month}</div><div>{s.month_orders} {texts.admin.pieces}</div><div>{formatMoney(s.month_total)}</div></div>
+            <div className="rounded-2xl bg-bg p-3 shadow-sm"><div className="text-hint">{texts.admin.waiting}</div><div className="text-title font-bold">{s.needs_action}</div></div>
           </div>
           {s.needs_action > 0 && (
             <Link to="/admin/orders" className="flex min-h-[44px] items-center text-accent">{s.needs_action} {texts.admin.waitingRow}</Link>
           )}
         </>
       )}
-      <div className="divide-y divide-bg-2">
+      <div className="divide-y divide-hint/10 rounded-2xl bg-bg px-4 shadow-sm">
         {rows.map(({ to, label, icon: Icon }) => (
           <Link key={to} to={to} className="flex min-h-[52px] items-center gap-3">
             <Icon size={22} className="text-hint" /><span className="flex-1">{label}</span><ChevronRight size={20} className="text-hint" />

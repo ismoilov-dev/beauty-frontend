@@ -74,13 +74,13 @@ export default function OrderPage() {
   })();
 
   return (
-    <div className="space-y-5 p-3">
+    <div className="space-y-4 p-3">
       {created && <div className="rounded-xl bg-[#DFF5E1] px-3 py-2 text-small text-[#1F4D2B]">{texts.checkout.success}</div>}
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-title font-bold">{texts.orders.order} #{o.id}</h1>
         <StatusBadge status={o.status} label={o.status_label} large />
       </div>
-      <div className="rounded-xl bg-bg-2 p-3">{block}</div>
+      <div className="rounded-2xl bg-bg p-4 shadow-sm">{block}</div>
       {canCancel && (
         <button type="button" onClick={() => void askCancel()} className="min-h-[44px] text-danger">{texts.order.cancel}</button>
       )}

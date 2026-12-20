@@ -25,9 +25,9 @@ export default function CartPage() {
 
   return (
     <div className="space-y-4 p-3">
-      <div className="space-y-3">
+      <div className="divide-y divide-hint/10 rounded-2xl bg-bg px-3 shadow-sm">
         {lines.map((l) => (
-          <div key={l.product_id} className="flex min-h-[56px] items-center gap-3">
+          <div key={l.product_id} className="flex min-h-[72px] items-center gap-3 py-3">
             <ImageBox src={l.image_url} className="w-14 shrink-0" />
             <div className="min-w-0 flex-1">
               <div className="truncate">{l.name}</div>
@@ -41,10 +41,10 @@ export default function CartPage() {
           </div>
         ))}
       </div>
-      <div className="space-y-1 rounded-xl bg-bg-2 p-3">
+      <div className="space-y-2 rounded-2xl bg-bg p-4 shadow-sm">
         <div className="flex justify-between"><span>{texts.cart.items}</span><span>{formatMoney(items)}</span></div>
         <div className="flex justify-between"><span>{texts.cart.delivery}</span><span>{formatMoney(fee)}</span></div>
-        <div className="flex justify-between font-bold"><span>{texts.cart.total}</span><span>{formatMoney(items + fee)}</span></div>
+        <div className="flex justify-between border-t border-hint/10 pt-2 text-title font-bold"><span>{texts.cart.total}</span><span>{formatMoney(items + fee)}</span></div>
       </div>
       <p className="text-small text-hint">{texts.cart.estimateNote}</p>
       <PrimaryAction

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Search } from "lucide-react";
 import { texts } from "../../texts";
 import { useCategories, useProducts, useShopInfo } from "../../hooks/useShop";
 import { useDebounced } from "../../hooks/useDebounced";
@@ -21,21 +22,24 @@ export default function CatalogPage() {
   const items = products.data?.pages.flatMap((p) => p.items) ?? [];
 
   return (
-    <div className="space-y-3 p-3">
+    <div className="pb-3">
+      <div className="sticky top-0 z-10 space-y-3 bg-bg-2 px-3 pb-2 pt-3">
       {shop.data && !shop.data.ordering_enabled && (
-        <div className="rounded-xl bg-bg-2 px-3 py-2 text-small text-hint">{texts.catalog.orderingOff}</div>
+        <div className="rounded-xl bg-[#FFF3CD] px-3 py-2 text-small text-[#5C4A00]">{texts.catalog.orderingOff}</div>
       )}
-      <input className={inputCls} value={search} onChange={(e) => setSearch(e.target.value)} placeholder={texts.catalog.search} />
+      <div className="relative"><Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-hint" /><input className={`${inputCls} pl-10`} value={search} onChange={(e) => setSearch(e.target.value)} placeholder={texts.catalog.search} /></div>
       <div className="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3">
         {[{ id: undefined, name: texts.catalog.all }, ...(cats.data ?? [])].map((c) => (
           <button
             key={c.id ?? "all"} type="button" onClick={() => setCat(c.id)}
-            className={`min-h-[44px] shrink-0 rounded-full px-4 ${cat === c.id ? "bg-accent text-accent-text" : "bg-bg-2"}`}
+            className={`min-h-[40px] shrink-0 rounded-full px-4 text-small font-medium ${cat === c.id ? "bg-accent text-accent-text" : "bg-bg text-text shadow-sm"}`}
           >
             {c.name}
           </button>
         ))}
       </div>
+      </div>
+      <div className="px-3 pt-1">
       {products.isPending ? (
         <div className="grid grid-cols-2 gap-3">
           {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="aspect-[3/4]" />)}
@@ -50,6 +54,7 @@ export default function CatalogPage() {
           <div ref={sentinel} className="h-8" />
         </>
       )}
+      </div>
     </div>
   );
 }

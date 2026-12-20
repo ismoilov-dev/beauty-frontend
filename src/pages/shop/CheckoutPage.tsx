@@ -100,6 +100,7 @@ export default function CheckoutPage() {
 
   return (
     <form ref={formRef} onSubmit={(e) => void submit(e)} className="space-y-4 p-3">
+      <div className="space-y-4 rounded-2xl bg-bg p-4 shadow-sm">
       <Field label={texts.checkout.name} error={errors.customer_name?.message}>
         <input className={inputCls} aria-invalid={!!errors.customer_name} {...register("customer_name")} />
       </Field>
@@ -121,7 +122,8 @@ export default function CheckoutPage() {
       <Field label={texts.checkout.comment} error={errors.comment?.message}>
         <textarea className={inputCls} rows={2} {...register("comment")} />
       </Field>
-      <div className="space-y-1 rounded-xl bg-bg-2 p-3 text-small">
+      </div>
+      <div className="space-y-1 rounded-2xl bg-bg p-4 text-small shadow-sm">
         <div className="flex justify-between"><span>{texts.checkout.count}</span><span>{count}</span></div>
         <div className="flex justify-between font-bold"><span>{texts.checkout.estimate}</span><span>{formatMoney(total)}</span></div>
       </div>

@@ -173,7 +173,7 @@ export default function ProductFormPage() {
   );
 
   return (
-    <form onSubmit={(e) => void submit(e)} className="space-y-4 p-3">
+    <form onSubmit={(e) => void submit(e)} className="m-3 space-y-4 rounded-2xl bg-bg p-4 shadow-sm">
       {restored && (
         <div className="flex items-center justify-between rounded-xl bg-bg-2 px-3 py-2 text-small">
           <span>{texts.admin.draftRestored}</span>

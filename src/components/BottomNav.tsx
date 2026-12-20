@@ -19,14 +19,14 @@ export function BottomNav() {
     ...(isAdmin ? [{ to: "/admin", label: texts.nav.admin, icon: Settings, badge: 0 }] : []),
   ];
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-bg-2 bg-bg">
+    <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-hint/15 bg-bg pb-[env(safe-area-inset-bottom)]">
       {items.map(({ to, label, icon: Icon, badge }) => (
         <NavLink
           key={to} to={to} end
           className={({ isActive }) => `relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-small ${isActive ? "text-accent" : "text-hint"}`}
         >
-          <Icon size={22} />
-          <span>{label}</span>
+          <Icon size={22} strokeWidth={2} />
+          <span className="text-[12px] font-medium">{label}</span>
           {badge > 0 && (
             <span className="absolute right-[28%] top-1 min-w-[18px] rounded-full bg-accent px-1 text-center text-[11px] leading-[18px] text-accent-text">{badge}</span>
           )}
