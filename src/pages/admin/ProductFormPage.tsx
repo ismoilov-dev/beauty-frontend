@@ -83,7 +83,7 @@ export default function ProductFormPage() {
     if (!img.file) return;
     setImages((l) => l.map((i) => (i.key === img.key ? { ...i, status: "uploading" } : i)));
     try {
-      const small = await compressForUpload(img.file, { maxSize: 1080, type: "image/webp" });
+      const small = await compressForUpload(img.file, { maxSize: 1080, type: "image/jpeg" });
       const r = await admin.uploadImage(small);
       setImages((l) => l.map((i) => (i.key === img.key ? { ...i, status: "done", url: r.url, data: { file_id: r.file_id, file_unique_id: r.file_unique_id, width: r.width, height: r.height } } : i)));
     } catch (e) {

@@ -10,7 +10,7 @@ export async function compressForUpload(
   opts: { maxSize: number; type: "image/webp" | "image/jpeg" },
 ): Promise<File> {
   const out = await imageCompression(file, {
-    maxWidthOrHeight: opts.maxSize, fileType: opts.type, initialQuality: 0.8, maxSizeMB: 1.5, useWebWorker: true,
+    maxWidthOrHeight: opts.maxSize, fileType: opts.type, initialQuality: 0.8, maxSizeMB: 1.5, useWebWorker: false,
   });
   if (out.size > 5 * 1024 * 1024) throw new ImageTooBigError();
   return out;
