@@ -1,10 +1,10 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { LayoutGrid, ShoppingCart, ClipboardList, Settings, Home, Package } from "lucide-react";
+import { LayoutGrid, ShoppingCart, ClipboardList, Settings, Home, Package, User } from "lucide-react";
 import { texts } from "../texts";
 import { useCart } from "../store/cart";
 import { useSession } from "../store/session";
 
-const USER_PATHS = ["/", "/cart", "/orders"];
+const USER_PATHS = ["/", "/cart", "/orders", "/account"];
 const ADMIN_PATHS = ["/admin", "/admin/products", "/admin/orders", "/admin/settings"];
 
 export function BottomNav() {
@@ -24,6 +24,7 @@ export function BottomNav() {
         { to: "/", label: texts.nav.catalog, icon: LayoutGrid, badge: 0 },
         { to: "/cart", label: texts.nav.cart, icon: ShoppingCart, badge: count },
         { to: "/orders", label: texts.nav.orders, icon: ClipboardList, badge: 0 },
+        { to: "/account", label: texts.nav.account, icon: User, badge: 0 },
       ];
   return (
     <nav className="fixed bottom-0 left-1/2 z-20 flex w-full max-w-[480px] -translate-x-1/2 border-t border-hint/15 bg-bg pb-[env(safe-area-inset-bottom)]">

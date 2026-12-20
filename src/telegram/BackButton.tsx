@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getTg, supports } from "./webapp";
 
-const MAIN_PATHS = ["/", "/cart", "/orders", "/admin", "/admin/products", "/admin/orders", "/admin/settings"];
+const MAIN_PATHS = ["/", "/cart", "/orders", "/account", "/admin", "/admin/products", "/admin/orders", "/admin/settings"];
 
 export function useBackButton() {
   const navigate = useNavigate();

@@ -17,6 +17,7 @@ import CartPage from "./pages/shop/CartPage";
 import CheckoutPage from "./pages/shop/CheckoutPage";
 import OrdersPage from "./pages/shop/OrdersPage";
 import OrderPage from "./pages/shop/OrderPage";
+import AccountPage from "./pages/shop/AccountPage";
 import AdminHomePage from "./pages/admin/AdminHomePage";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
 import ProductFormPage from "./pages/admin/ProductFormPage";
@@ -77,6 +78,7 @@ export default function App() {
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/orders/:id" element={<OrderPage />} />
+            <Route path="/account" element={<AccountPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         )}

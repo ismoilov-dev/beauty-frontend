@@ -5,7 +5,7 @@ export const texts = {
     cancel: "Bekor qilish", delete: "O'chirish", loadingError: "Yuklab bo'lmadi", add: "Qo'shish",
     yes: "Ha", select: "Tanlang", more: "Yuklanmoqda...",
   },
-  nav: { catalog: "Katalog", cart: "Savat", orders: "Buyurtmalar", admin: "Admin", home: "Bosh sahifa" },
+  nav: { catalog: "Katalog", cart: "Savat", orders: "Buyurtmalar", admin: "Admin", home: "Bosh sahifa", account: "Profil" },
   auth: { error: "Kirishda xato. Ilovani yopib, qaytadan oching." },
   catalog: {
     search: "Qidirish...", all: "Hammasi", empty: "Hech narsa topilmadi",
@@ -73,6 +73,12 @@ export const texts = {
     errCard: "Karta raqami 16 ta raqam bo'lishi kerak", errLong: "Matn juda uzun", errFee: "0 dan 10 000 000 gacha",
     categoryName: "Nomi", active: "Faol", productsCount: "ta mahsulot", categoryPlaceholder: "Yangi kategoriya",
     statusPrefix: "Holat",
+  },
+  account: {
+    title: "Mening profilim", edit: "Ma'lumotlarni tahrirlash", firstName: "Ism", lastName: "Familiya", phone: "Telefon",
+    save: "Saqlash", saved: "Ma'lumotlar saqlandi", myOrders: "Mening buyurtmalarim", all: "Hammasi",
+    noPhone: "Telefon kiritilmagan", errFirst: "Ism 1–64 belgi bo'lishi kerak", errLast: "Familiya 64 belgidan oshmasin",
+    errPhone: "Telefon +998901234567 ko'rinishida bo'lsin",
   },
   superadmin: {
     title: "Super Admin", email: "Email", password: "Parol", login: "Kirish", logout: "Chiqish",
