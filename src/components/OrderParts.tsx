@@ -4,23 +4,23 @@ import { formatDate, formatMoney } from "../lib/format";
 
 export function OrderItemsBlock({ o }: { o: OrderOut }) {
   return (
-    <section className="space-y-2 rounded-2xl bg-bg p-4 shadow-sm">
-      <h2 className="font-bold">{texts.order.products}</h2>
+    <div className="space-y-3">
+      <h2 className="px-1 font-bold">{texts.order.products}</h2>
       {o.items.map((it, i) => (
-        <div key={i} className="flex justify-between gap-3">
+        <section key={i} className="flex items-center justify-between gap-3 rounded-2xl bg-bg p-4 shadow-sm">
           <div className="min-w-0">
-            <div>{it.product_name}</div>
+            <div className="font-semibold">{it.product_name}</div>
             <div className="text-small text-hint">{it.quantity} × {formatMoney(it.unit_price)}</div>
           </div>
-          <div className="shrink-0">{formatMoney(it.subtotal)}</div>
-        </div>
+          <div className="shrink-0 font-semibold">{formatMoney(it.subtotal)}</div>
+        </section>
       ))}
-      <div className="space-y-1 border-t border-hint/10 pt-2 text-small">
+      <section className="space-y-1 rounded-2xl bg-bg p-4 text-small shadow-sm">
         <div className="flex justify-between"><span>{texts.order.itemsTotal}</span><span>{formatMoney(o.items_total)}</span></div>
         <div className="flex justify-between"><span>{texts.order.deliveryFee}</span><span>{formatMoney(o.delivery_fee)}</span></div>
-        <div className="flex justify-between text-base font-bold"><span>{texts.order.total}</span><span>{formatMoney(o.total)}</span></div>
-      </div>
-    </section>
+        <div className="flex justify-between border-t border-hint/10 pt-2 text-base font-bold"><span>{texts.order.total}</span><span>{formatMoney(o.total)}</span></div>
+      </section>
+    </div>
   );
 }
 
