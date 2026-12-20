@@ -66,7 +66,7 @@ export default function ProductPage() {
       <div className="relative -mt-5 space-y-4 rounded-t-3xl bg-bg p-4 pb-6">
         <div>
           {p.brand && <div className="text-small text-hint">{p.brand}</div>}
-          <h1 className="text-title font-bold">{p.name}</h1>
+          <h1 className="font-serif text-[26px] font-bold leading-tight">{p.name}</h1>
           {p.volume && <div className="text-hint">{p.volume}</div>}
         </div>
         <Price price={p.price} oldPrice={p.old_price} big />

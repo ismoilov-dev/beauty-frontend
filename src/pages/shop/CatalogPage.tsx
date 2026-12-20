@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { texts } from "../../texts";
+import { BrandHeader } from "../../components/BrandHeader";
 import { useCategories, useProducts, useShopInfo } from "../../hooks/useShop";
 import { useDebounced } from "../../hooks/useDebounced";
 import { useInfiniteScroll } from "../../hooks/useInfiniteScroll";
@@ -23,12 +24,16 @@ export default function CatalogPage() {
 
   return (
     <div className="pb-3">
-      <div className="sticky top-0 z-10 space-y-3 bg-bg-2 px-3 pb-2 pt-3">
-      {shop.data && !shop.data.ordering_enabled && (
-        <div className="rounded-xl bg-[#FFF3CD] px-3 py-2 text-small text-[#5C4A00]">{texts.catalog.orderingOff}</div>
-      )}
-      <div className="relative"><Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-hint" /><input className={`${inputCls} pl-10`} value={search} onChange={(e) => setSearch(e.target.value)} placeholder={texts.catalog.search} /></div>
-      <div className="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3">
+      <BrandHeader>
+        {shop.data && !shop.data.ordering_enabled && (
+          <div className="rounded-xl bg-[#FFF3CD] px-3 py-2 text-small text-[#5C4A00]">{texts.catalog.orderingOff}</div>
+        )}
+        <div className="relative">
+          <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-hint" />
+          <input className={`${inputCls} border-transparent pl-10 text-text`} value={search} onChange={(e) => setSearch(e.target.value)} placeholder={texts.catalog.search} />
+        </div>
+      </BrandHeader>
+      <div className="no-scrollbar sticky top-0 z-10 flex gap-2 overflow-x-auto bg-bg-2 px-3 py-3">
         {[{ id: undefined, name: texts.catalog.all }, ...(cats.data ?? [])].map((c) => (
           <button
             key={c.id ?? "all"} type="button" onClick={() => setCat(c.id)}
@@ -37,7 +42,6 @@ export default function CatalogPage() {
             {c.name}
           </button>
         ))}
-      </div>
       </div>
       <div className="px-3 pt-1">
       {products.isPending ? (

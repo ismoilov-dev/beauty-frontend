@@ -14,7 +14,9 @@ export interface TgWebApp {
   colorScheme: "light" | "dark";
   ready(): void; expand(): void; close(): void;
   isVersionAtLeast(v: string): boolean;
-  MainButton: TgButton;
+  MainButton: TgButton & { setParams(p: { color?: string; text_color?: string }): void };
+  setHeaderColor(color: string): void;
+  setBackgroundColor(color: string): void;
   BackButton: { show(): void; hide(): void; onClick(cb: () => void): void; offClick(cb: () => void): void };
   HapticFeedback: {
     impactOccurred(style: "light" | "medium" | "heavy"): void;
@@ -52,6 +54,20 @@ export function confirmDialog(text: string): Promise<boolean> {
     }
     resolve(window.confirm(text));
   });
+}
+
+export const BRAND = {
+  light: { accent: "#5F8A63", accentText: "#FFFFFF", bg: "#F3F7F2" },
+  dark: { accent: "#7FA882", accentText: "#0F1A12", bg: "#141A16" },
+};
+
+export function applyBrandTheme() {
+  const tg = getTg();
+  const dark = tg?.colorScheme === "dark";
+  document.documentElement.classList.toggle("dark", dark);
+  const t = dark ? BRAND.dark : BRAND.light;
+  safe(() => tg?.setHeaderColor(t.bg));
+  safe(() => tg?.setBackgroundColor(t.bg));
 }
 
 export function isDark(): boolean { return getTg()?.colorScheme === "dark"; }

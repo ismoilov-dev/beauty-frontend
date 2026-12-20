@@ -4,10 +4,12 @@ import { HashRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
 import App from "./App";
+import { applyBrandTheme } from "./telegram/webapp";
 import OpenInTelegramPage from "./pages/system/OpenInTelegramPage";
 
 const root = createRoot(document.getElementById("root") as HTMLElement);
 const tg = window.Telegram?.WebApp;
+applyBrandTheme();
 
 if (!tg || !tg.initData) {
   root.render(<OpenInTelegramPage />);

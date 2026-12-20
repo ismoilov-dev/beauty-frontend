@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { getTg, supports } from "./webapp";
+import { BRAND, getTg, isDark, supports } from "./webapp";
 
 interface Props { text: string; onClick: () => void; loading?: boolean; disabled?: boolean }
 
@@ -28,6 +28,8 @@ export function PrimaryAction({ text, onClick, loading = false, disabled = false
     const tg = getTg();
     if (!tg) return;
     try {
+      const t = isDark() ? BRAND.dark : BRAND.light;
+      tg.MainButton.setParams({ color: t.accent, text_color: t.accentText });
       tg.MainButton.setText(text);
       if (disabled || loading) tg.MainButton.disable(); else tg.MainButton.enable();
       if (loading) tg.MainButton.showProgress(false); else tg.MainButton.hideProgress();

@@ -1,4 +1,5 @@
 export const texts = {
+  brand: { name: "KAUN", sub: "BEAUTY", tagline: "Korean Beauty, Delivered with Care." },
   common: {
     retry: "Qayta urinish", save: "Saqlash", saved: "Saqlandi", copied: "Nusxalandi",
     cancel: "Bekor qilish", delete: "O'chirish", loadingError: "Yuklab bo'lmadi", add: "Qo'shish",
