@@ -1,23 +1,30 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { LayoutGrid, ShoppingCart, ClipboardList, Settings } from "lucide-react";
+import { LayoutGrid, ShoppingCart, ClipboardList, Settings, Home, Package } from "lucide-react";
 import { texts } from "../texts";
 import { useCart } from "../store/cart";
 import { useSession } from "../store/session";
 
-const SHOW_ON = ["/", "/cart", "/orders", "/admin"];
+const USER_PATHS = ["/", "/cart", "/orders"];
+const ADMIN_PATHS = ["/admin", "/admin/products", "/admin/orders", "/admin/settings"];
 
 export function BottomNav() {
   const { pathname } = useLocation();
   const count = useCart((s) => s.lines.reduce((a, l) => a + l.quantity, 0));
   const isAdmin = useSession((s) => s.user?.role === "admin");
-  if (!SHOW_ON.includes(pathname)) return null;
+  if (!(isAdmin ? ADMIN_PATHS : USER_PATHS).includes(pathname)) return null;
 
-  const items = [
-    { to: "/", label: texts.nav.catalog, icon: LayoutGrid, badge: 0 },
-    { to: "/cart", label: texts.nav.cart, icon: ShoppingCart, badge: count },
-    { to: "/orders", label: texts.nav.orders, icon: ClipboardList, badge: 0 },
-    ...(isAdmin ? [{ to: "/admin", label: texts.nav.admin, icon: Settings, badge: 0 }] : []),
-  ];
+  const items = isAdmin
+    ? [
+        { to: "/admin", label: texts.nav.home, icon: Home, badge: 0 },
+        { to: "/admin/products", label: texts.admin.products, icon: Package, badge: 0 },
+        { to: "/admin/orders", label: texts.admin.orders, icon: ClipboardList, badge: 0 },
+        { to: "/admin/settings", label: texts.admin.settings, icon: Settings, badge: 0 },
+      ]
+    : [
+        { to: "/", label: texts.nav.catalog, icon: LayoutGrid, badge: 0 },
+        { to: "/cart", label: texts.nav.cart, icon: ShoppingCart, badge: count },
+        { to: "/orders", label: texts.nav.orders, icon: ClipboardList, badge: 0 },
+      ];
   return (
     <nav className="fixed bottom-0 left-1/2 z-20 flex w-full max-w-[480px] -translate-x-1/2 border-t border-hint/15 bg-bg pb-[env(safe-area-inset-bottom)]">
       {items.map(({ to, label, icon: Icon, badge }) => (

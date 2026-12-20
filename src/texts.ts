@@ -5,7 +5,7 @@ export const texts = {
     cancel: "Bekor qilish", delete: "O'chirish", loadingError: "Yuklab bo'lmadi", add: "Qo'shish",
     yes: "Ha", select: "Tanlang", more: "Yuklanmoqda...",
   },
-  nav: { catalog: "Katalog", cart: "Savat", orders: "Buyurtmalar", admin: "Admin" },
+  nav: { catalog: "Katalog", cart: "Savat", orders: "Buyurtmalar", admin: "Admin", home: "Bosh sahifa" },
   auth: { error: "Kirishda xato. Ilovani yopib, qaytadan oching." },
   catalog: {
     search: "Qidirish...", all: "Hammasi", empty: "Hech narsa topilmadi",

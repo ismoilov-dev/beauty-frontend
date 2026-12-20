@@ -51,32 +51,35 @@ function AuthGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-function AdminOnly({ children }: { children: ReactNode }) {
-  const isAdmin = useSession((s) => s.user?.role === "admin");
-  return isAdmin ? <>{children}</> : <Navigate to="/" replace />;
-}
-
 export default function App() {
   useBackButton();
+  const isAdmin = useSession((s) => s.user?.role === "admin");
   return (
     <AuthGate>
       <div className="min-h-screen pb-24">
-        <Routes>
-          <Route path="/" element={<CatalogPage />} />
-          <Route path="/product/:id" element={<ProductPage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/orders" element={<OrdersPage />} />
-          <Route path="/orders/:id" element={<OrderPage />} />
-          <Route path="/admin" element={<AdminOnly><AdminHomePage /></AdminOnly>} />
-          <Route path="/admin/products" element={<AdminOnly><AdminProductsPage /></AdminOnly>} />
-          <Route path="/admin/products/new" element={<AdminOnly><ProductFormPage /></AdminOnly>} />
-          <Route path="/admin/products/:id" element={<AdminOnly><ProductFormPage /></AdminOnly>} />
-          <Route path="/admin/orders" element={<AdminOnly><AdminOrdersPage /></AdminOnly>} />
-          <Route path="/admin/orders/:id" element={<AdminOnly><AdminOrderPage /></AdminOnly>} />
-          <Route path="/admin/settings" element={<AdminOnly><AdminSettingsPage /></AdminOnly>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        {isAdmin ? (
+          // Admin faqat o'z panelini ko'radi: mijoz sahifalari yo'q.
+          <Routes>
+            <Route path="/admin" element={<AdminHomePage />} />
+            <Route path="/admin/products" element={<AdminProductsPage />} />
+            <Route path="/admin/products/new" element={<ProductFormPage />} />
+            <Route path="/admin/products/:id" element={<ProductFormPage />} />
+            <Route path="/admin/orders" element={<AdminOrdersPage />} />
+            <Route path="/admin/orders/:id" element={<AdminOrderPage />} />
+            <Route path="/admin/settings" element={<AdminSettingsPage />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
+          </Routes>
+        ) : (
+          <Routes>
+            <Route path="/" element={<CatalogPage />} />
+            <Route path="/product/:id" element={<ProductPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/orders/:id" element={<OrderPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        )}
       </div>
       <BottomNav />
       <ToastHost />
