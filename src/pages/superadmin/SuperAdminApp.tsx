@@ -52,7 +52,7 @@ function Login({ onSession }: { onSession: (s: Session) => void }) {
           superadmin.google(r.credential).then((res) => {
             if (res.status === "approved" && res.access_token) onSession({ token: res.access_token, isOwner: res.is_owner });
             else setMsg(res.status === "pending" ? T.pending : T.rejected);
-          }).catch(() => setMsg(texts.errors.network));
+          }).catch((e) => setMsg(e instanceof ApiError && e.status > 0 ? (e.status === 403 ? T.googleDenied : e.message) : texts.errors.network));
         },
       });
       g.renderButton(btn.current, { theme: "outline", size: "large", text: "signin_with", width: 280 });

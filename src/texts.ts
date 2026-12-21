@@ -82,7 +82,7 @@ export const texts = {
   },
   superadmin: {
     title: "Super Admin", logout: "Chiqish", signIn: "Google orqali kiring",
-    noClientId: "Google Client ID sozlanmagan (VITE_GOOGLE_CLIENT_ID)", googleFail: "Google'ni yuklab bo'lmadi",
+    noClientId: "Google Client ID sozlanmagan (VITE_GOOGLE_CLIENT_ID)", googleDenied: "Google tokenni backend qabul qilmadi (Client ID mos emas yoki ruxsat yo'q)", googleFail: "Google'ni yuklab bo'lmadi",
     pending: "So'rovingiz yuborildi. Egasi tasdiqlashini kuting.", rejected: "Kirish rad etildi.",
     tabUsers: "Foydalanuvchilar", tabRequests: "So'rovlar", approve: "Tasdiqlash", reject: "Rad etish", revoke: "Olib tashlash",
     emptyRequests: "So'rov yo'q",
