@@ -56,6 +56,11 @@ const products: ProductAdminOut[] = [
 ];
 
 const orders: OrderAdminOut[] = [];
+const superReqs = [
+  { id: 1, email: "owner@example.com", name: "Owner", status: "approved", created_at: new Date(Date.now() - 9 * 86400000).toISOString(), decided_at: new Date(Date.now() - 9 * 86400000).toISOString() },
+  { id: 2, email: "new.person@gmail.com", name: "New Person", status: "pending", created_at: new Date(Date.now() - 86400000).toISOString(), decided_at: null as string | null },
+  { id: 3, email: "other@gmail.com", name: null as string | null, status: "pending", created_at: new Date().toISOString(), decided_at: null as string | null },
+];
 function buildOrder(id: number, status: OrderStatus, items: [number, number][]): OrderAdminOut {
   const its: OrderItemOut[] = items.map(([pid, q]) => {
     const p = products.find((x) => x.id === pid) as ProductAdminOut;
@@ -131,10 +136,18 @@ export async function mockResponse(path: string, opts: { method?: string; body?:
     return json(o);
   }
 
-  if (p === "/api/superadmin/login") {
-    // Faqat dev uchun soxta tekshiruv. Haqiqiy tekshiruv backend'da.
-    if (body.email === "dev@example.com" && body.password === "dev") return json({ access_token: "dev-superadmin" });
-    return err(401, "invalid_credentials", "Email yoki parol noto'g'ri");
+  if (p === "/api/superadmin/google") return json({ status: "approved", access_token: "dev-superadmin", is_owner: true });
+  if (p === "/api/superadmin/me") return json({ email: "dev@example.com", is_owner: true });
+  if (p === "/api/superadmin/requests") {
+    const st = q.get("status");
+    return json(superReqs.filter((r) => !st || r.status === st));
+  }
+  if ((m = p.match(/^\/api\/superadmin\/requests\/(\d+)\/(approve|reject)$/))) {
+    const r = superReqs.find((i) => i.id === Number(m?.[1]));
+    if (!r) return err(404, "not_found", "Topilmadi");
+    r.status = m[2] === "approve" ? "approved" : "rejected";
+    r.decided_at = new Date().toISOString();
+    return json(r);
   }
   if (p === "/api/superadmin/users") {
     const names = ["Aziza Karimova", "Jasur Toshev", "Malika Yusupova", "Bobur Aliyev", "Dilnoza Rahimova", "Sardor Umarov", "Nodira Saidova"];

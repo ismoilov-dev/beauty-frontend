@@ -17,7 +17,7 @@ const client = new QueryClient({
 });
 
 if (window.location.hash.startsWith("#/superadmin")) {
-  // Super admin brauzerda ham ishlaydi (Telegram shart emas): email + parol bilan kiradi.
+  // Super admin brauzerda ham ishlaydi (Telegram shart emas): Google orqali kiradi.
   root.render(
     <StrictMode>
       <QueryClientProvider client={client}><SuperAdminApp /></QueryClientProvider>

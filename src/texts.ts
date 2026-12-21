@@ -81,8 +81,13 @@ export const texts = {
     errPhone: "Telefon +998901234567 ko'rinishida bo'lsin",
   },
   superadmin: {
-    title: "Super Admin", email: "Email", password: "Parol", login: "Kirish", logout: "Chiqish",
-    wrong: "Email yoki parol noto'g'ri", users: "Foydalanuvchilar", search: "Ism, @username yoki telefon...",
+    title: "Super Admin", logout: "Chiqish", signIn: "Google orqali kiring",
+    noClientId: "Google Client ID sozlanmagan (VITE_GOOGLE_CLIENT_ID)", googleFail: "Google'ni yuklab bo'lmadi",
+    pending: "So'rovingiz yuborildi. Egasi tasdiqlashini kuting.", rejected: "Kirish rad etildi.",
+    tabUsers: "Foydalanuvchilar", tabRequests: "So'rovlar", approve: "Tasdiqlash", reject: "Rad etish", revoke: "Olib tashlash",
+    emptyRequests: "So'rov yo'q",
+    st: { pending: "Kutilmoqda", approved: "Tasdiqlangan", rejected: "Rad etilgan" },
+    users: "Foydalanuvchilar", search: "Ism, @username yoki telefon...",
     empty: "Foydalanuvchi topilmadi", ordersCount: "ta buyurtma", noUsername: "username yo'q", noPhone: "telefon yo'q",
   },
   errors: {

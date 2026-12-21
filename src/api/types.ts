@@ -62,5 +62,7 @@ export interface StatsOut { today_orders: number; today_total: number; month_ord
 
 export interface ApiErrorBody { code: string; message: string; fields: Record<string, string> | null }
 
-export interface SuperLoginOut { access_token: string }
+export interface SuperLoginOut { status: "approved" | "pending" | "rejected"; access_token: string | null; is_owner: boolean }
+export interface SuperMeOut { email: string; is_owner: boolean }
+export interface SuperRequestOut { id: number; email: string; name: string | null; status: string; created_at: string; decided_at: string | null }
 export interface SuperUserOut extends UserOut { created_at: string; orders_count: number }
