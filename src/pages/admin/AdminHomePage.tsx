@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronRight, Package, ClipboardList, Settings } from "lucide-react";
+import { ChevronRight, Package, ClipboardList, Settings, Users } from "lucide-react";
 import { texts } from "../../texts";
 import { useAdminStats } from "../../hooks/useAdmin";
 import { PrimaryAction } from "../../telegram/MainButton";
@@ -13,6 +13,7 @@ export default function AdminHomePage() {
   const rows = [
     { to: "/admin/products", label: texts.admin.products, icon: Package },
     { to: "/admin/orders", label: texts.admin.orders, icon: ClipboardList },
+    { to: "/admin/users", label: texts.admin.users, icon: Users },
     { to: "/admin/settings", label: texts.admin.settings, icon: Settings },
   ];
   return (

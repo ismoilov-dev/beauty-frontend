@@ -149,7 +149,7 @@ export async function mockResponse(path: string, opts: { method?: string; body?:
     r.decided_at = new Date().toISOString();
     return json(r);
   }
-  if (p === "/api/superadmin/users") {
+  if (p === "/api/superadmin/users" || (asAdmin && p === "/api/admin/users")) {
     const names = ["Aziza Karimova", "Jasur Toshev", "Malika Yusupova", "Bobur Aliyev", "Dilnoza Rahimova", "Sardor Umarov", "Nodira Saidova"];
     const all = Array.from({ length: 27 }, (_, i) => ({
       id: i + 1, telegram_id: 1000 + i, first_name: names[i % names.length].split(" ")[0], last_name: names[i % names.length].split(" ")[1],

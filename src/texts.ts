@@ -73,6 +73,9 @@ export const texts = {
     errCard: "Karta raqami 16 ta raqam bo'lishi kerak", errLong: "Matn juda uzun", errFee: "0 dan 10 000 000 gacha",
     categoryName: "Nomi", active: "Faol", productsCount: "ta mahsulot", categoryPlaceholder: "Yangi kategoriya",
     statusPrefix: "Holat",
+    users: "Foydalanuvchilar", usersNav: "Mijozlar", usersSearch: "Ism, @username yoki telefon",
+    usersEmpty: "Foydalanuvchi topilmadi", noUsername: "username yo'q", noPhone: "telefon yo'q",
+    ordersCount: "ta buyurtma", joined: "Qo'shilgan",
   },
   account: {
     title: "Mening profilim", edit: "Ma'lumotlarni tahrirlash", firstName: "Ism", lastName: "Familiya", phone: "Telefon",

@@ -1,7 +1,7 @@
 import { apiBlob, apiFetch, qs } from "./client";
 import type {
   Availability, CategoryAdminOut, CategoryIn, OrderAdminListItem, OrderAdminOut, OrderStatus, Page,
-  ProductAdminOut, ProductIn, ProductPatch, ShopSettings, StatsOut, StatusChangeIn, UploadOut,
+  ProductAdminOut, ProductIn, ProductPatch, ShopSettings, StatsOut, StatusChangeIn, SuperUserOut, UploadOut,
 } from "./types";
 
 export const admin = {
@@ -26,6 +26,7 @@ export const admin = {
   changeStatus: (id: number, d: StatusChangeIn) => apiFetch<OrderAdminOut>(`/api/admin/orders/${id}/status`, { method: "PATCH", body: d }),
   setNote: (id: number, note: string) => apiFetch<OrderAdminOut>(`/api/admin/orders/${id}/note`, { method: "PATCH", body: { admin_note: note } }),
   getReceiptBlobUrl: async (id: number) => URL.createObjectURL(await apiBlob(`/api/admin/orders/${id}/receipt`)),
+  getUsers: (p: { q?: string; page?: number; limit?: number }) => apiFetch<Page<SuperUserOut>>(`/api/admin/users${qs(p)}`),
   getStats: () => apiFetch<StatsOut>("/api/admin/stats"),
   getSettings: () => apiFetch<ShopSettings>("/api/admin/settings"),
   saveSettings: (d: ShopSettings) => apiFetch<ShopSettings>("/api/admin/settings", { method: "PUT", body: d }),

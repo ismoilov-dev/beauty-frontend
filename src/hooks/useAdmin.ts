@@ -28,3 +28,12 @@ export function useAdminOrders(statuses: readonly OrderStatus[], q: string) {
     getNextPageParam: (l) => (l.page * l.limit < l.total ? l.page + 1 : undefined),
   });
 }
+
+export function useAdminUsers(q: string) {
+  return useInfiniteQuery({
+    queryKey: ["admin-users", q],
+    initialPageParam: 1,
+    queryFn: ({ pageParam }) => admin.getUsers({ q: q || undefined, page: pageParam, limit: LIMITS.pageSize }),
+    getNextPageParam: (l) => (l.page * l.limit < l.total ? l.page + 1 : undefined),
+  });
+}

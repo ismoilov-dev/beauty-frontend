@@ -24,6 +24,7 @@ import ProductFormPage from "./pages/admin/ProductFormPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
 import AdminOrderPage from "./pages/admin/AdminOrderPage";
 import AdminSettingsPage from "./pages/admin/AdminSettingsPage";
+import AdminUsersPage from "./pages/admin/AdminUsersPage";
 
 function AuthGate({ children }: { children: ReactNode }) {
   const user = useSession((s) => s.user);
@@ -68,6 +69,7 @@ export default function App() {
             <Route path="/admin/orders" element={<AdminOrdersPage />} />
             <Route path="/admin/orders/:id" element={<AdminOrderPage />} />
             <Route path="/admin/settings" element={<AdminSettingsPage />} />
+            <Route path="/admin/users" element={<AdminUsersPage />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Routes>
         ) : (
